@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empire Confectionery — NZ Made Functional Confectionery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Alex+Brush&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EE;
+    --cream-deep:#F1E9D8;
+    --ink:#2E2A26;
+    --ink-soft:#5C5347;
+    --red:#C8202E;
+    --red-deep:#8B141F;
+    --gold:#C79A3D;
+    --gold-light:#E4C572;
+    --fern:#4F6B4A;
+    --fern-deep:#374B34;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--cream); color:var(--ink); font-family:'Work Sans',sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'DM Serif Display',serif; font-weight:400; margin:0; color:var(--ink);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .eyebrow{font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; color:var(--red-deep);}
+
+  /* Scalloped candy-wrapper divider — signature element */
+  .scallop{width:100%; height:26px; display:block;}
+  .scallop-top{margin-bottom:-1px;}
+  .scallop-bottom{margin-top:-1px; transform:rotate(180deg);}
+
+  /* Custom-drawn logo mark, replaces uploaded image */
+  .logo-mark{position:relative; display:inline-block; flex:none;}
+  .logo-mark svg{position:absolute; inset:0; width:100%; height:100%;}
+  .logo-mark span{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Alex Brush',cursive; color:var(--red); white-space:nowrap; padding-bottom:4%;}
+  .logo-mark.sm{width:150px; height:82px;}
+  .logo-mark.sm span{font-size:34px;}
+  .logo-mark.md{width:168px; height:92px;}
+  .logo-mark.md span{font-size:37px;}
+  .logo-mark.lg{width:340px; height:186px;}
+  .logo-mark.lg span{font-size:74px;}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:50; background:rgba(250,246,238,0.94); backdrop-filter:blur(6px); border-bottom:1px solid rgba(46,42,38,0.08);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:10px 0;}
+  nav.links{display:flex; gap:38px; font-size:15px; font-weight:600;}
+  nav.links a{opacity:0.8; transition:opacity 0.2s, color 0.2s; padding-bottom:4px; border-bottom:2px solid transparent;}
+  nav.links a:hover{opacity:1; color:var(--red-deep); border-color:var(--red);}
+  .btn{display:inline-block; padding:13px 28px; border-radius:2px; font-weight:600; font-size:14.5px; letter-spacing:0.02em; transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;}
+  .btn-primary{background:var(--red); color:var(--white);}
+  .btn-primary:hover{background:var(--red-deep); transform:translateY(-1px); box-shadow:0 8px 18px rgba(139,20,31,0.28);}
+  .btn-ghost{border:1.5px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--cream);}
+
+  /* Hero — Welcome */
+  .hero{position:relative; padding:88px 0 70px; overflow:hidden;
+    background: radial-gradient(circle at 88% 8%, rgba(200,32,46,0.08), transparent 42%),
+                radial-gradient(circle at 6% 92%, rgba(79,107,74,0.10), transparent 40%);}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .hero h1{font-size:52px; line-height:1.08; margin:16px 0 22px;}
+  .hero h1 em{font-style:italic; color:var(--red);}
+  .hero p.lede{font-size:18px; line-height:1.65; color:var(--ink-soft); max-width:460px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:16px;}
+  .swirl-art{position:relative; width:100%; aspect-ratio:1/0.9;}
+  .swirl-art .disc{position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'DM Serif Display',serif; color:var(--white); font-size:15px; line-height:1.3; padding:10px;}
+  .swirl-art .d1{width:190px; height:190px; background:var(--red); top:0; left:20%;}
+  .swirl-art .d2{width:130px; height:130px; background:var(--gold); top:150px; left:0; font-size:13px; color:var(--ink);}
+  .swirl-art .d3{width:150px; height:150px; background:var(--fern); top:190px; right:5%;}
+  .swirl-art .d4{width:96px; height:96px; background:var(--white); border:2px solid var(--red); color:var(--red-deep); top:30px; right:8%; font-size:12px;}
+
+  section{padding:78px 0; scroll-margin-top:96px;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:36px; margin:14px 0 14px; line-height:1.18;}
+  .section-head p{font-size:16px; line-height:1.6; color:var(--ink-soft);}
+
+  /* Our Product */
+  .products{background:var(--white);}
+  .product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .product-grid .wide{grid-column:span 3;}
+  .p-card{background:var(--cream); border:1px solid rgba(46,42,38,0.08); border-radius:4px; padding:0; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.2s ease, box-shadow 0.2s ease;}
+  .p-card:hover{transform:translateY(-4px); box-shadow:0 18px 34px rgba(46,42,38,0.1);}
+  .p-media{height:120px; display:flex; align-items:center; justify-content:center; font-family:'DM Serif Display',serif; font-size:22px; color:var(--white);}
+  .p-body{padding:24px 24px 26px;}
+  .p-body h3{font-size:20px; margin-bottom:8px;}
+  .p-body p{font-size:14.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 14px;}
+  .p-tags{display:flex; gap:6px; flex-wrap:wrap;}
+  .p-tag{font-size:11px; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; padding:4px 9px; border-radius:20px; background:var(--cream-deep); color:var(--ink-soft);}
+
+  /* About */
+  .about{background:var(--cream-deep);}
+  .about-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:60px; align-items:start;}
+  .about-copy p{font-size:16px; line-height:1.75; color:var(--ink); margin:0 0 18px;}
+  .about-copy p:last-child{margin-bottom:0;}
+  .about-facts{display:flex; flex-direction:column;}
+  .fact{display:flex; gap:16px; padding:20px 0; border-bottom:1px solid rgba(46,42,38,0.1);}
+  .fact:first-child{padding-top:0;}
+  .fact .dot{flex:none; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--white); font-family:'DM Serif Display',serif; font-size:16px;}
+  .fact h4{font-size:16.5px; margin:0 0 4px;}
+  .fact p{font-size:14px; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  .solutions-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px;}
+  .sol-card{background:var(--white); border-radius:4px; padding:32px 26px; border-top:4px solid var(--red);}
+  .sol-card.c2{border-top-color:var(--gold);}
+  .sol-card.c3{border-top-color:var(--fern);}
+  .sol-card .tag{font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; color:var(--red-deep); display:block; margin-bottom:10px;}
+  .sol-card.c2 .tag{color:#8A6A22;}
+  .sol-card.c3 .tag{color:var(--fern-deep);}
+  .sol-card h3{font-size:20px; margin-bottom:10px;}
+  .sol-card p{font-size:14.5px; line-height:1.6; color:var(--ink-soft); margin:0;}
+
+  /* Contact */
+  .contact{background:var(--white);}
+  .contact-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px;}
+  .contact-info h2{font-size:34px; margin-bottom:16px;}
+  .contact-info p{font-size:16px; line-height:1.65; color:var(--ink-soft); margin-bottom:28px;}
+  .info-line{display:flex; gap:14px; margin-bottom:16px; font-size:15px;}
+  .info-line .k{font-weight:700; min-width:74px; color:var(--red-deep);}
+  form{display:grid; gap:18px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  label{font-size:13px; font-weight:600; margin-bottom:6px; display:block; color:var(--ink);}
+  input, textarea{width:100%; padding:13px 14px; border:1.5px solid rgba(46,42,38,0.18); border-radius:3px; font-family:'Work Sans',sans-serif; font-size:15px; background:var(--cream); color:var(--ink);}
+  input:focus, textarea:focus{outline:none; border-color:var(--red);}
+  textarea{resize:vertical; min-height:120px;}
+
+  footer{background:var(--ink); color:#d8d2c6; padding:44px 0 26px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; flex-wrap:wrap; gap:20px;}
+
+  footer .flinks{display:flex; gap:34px; font-size:14px;}
+  footer .flinks a{opacity:0.8;}
+  footer .flinks a:hover{opacity:1;}
+  .footer-bottom{border-top:1px solid rgba(216,210,198,0.15); padding-top:18px; font-size:13px; opacity:0.65; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:860px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .product-grid, .solutions-grid{grid-template-columns:1fr;}
+    .product-grid .wide{grid-column:span 1;}
+    .row2{grid-template-columns:1fr;}
+    .footer-contact-grid{grid-template-columns:1fr; gap:18px;}
+    .hero h1{font-size:36px;}
+    nav.links{display:none;}
+    .swirl-art{max-width:320px; margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#welcome" class="logo-mark md" aria-label="Empire Confectionery">
+      <svg viewBox="0 0 210 114" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="105" cy="57" rx="98" ry="50" fill="#FFFFFF" stroke="#C8202E" stroke-width="4"/>
+      </svg>
+      <span>Empire</span>
+    </a>
+    <nav class="links">
+      <a href="#welcome">Welcome</a>
+      <a href="#products">Our Product</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Request a Quote</a>
+  </div>
+</header>
+
+<!-- WELCOME -->
+<section class="hero" id="welcome">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Empire Confectionery · Auckland, New Zealand</span>
+      <h1>Functional confectionery, <em>made in New Zealand.</em></h1>
+      <p class="lede">Delivering products ready for market. Whether you're expanding your range or starting a new brand, we are here to turn your ideas into reality.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">See Our Products</a>
+        <a href="#about" class="btn btn-ghost">About Empire</a>
+      </div>
+    </div>
+    <div class="swirl-art">
+      <div class="disc d1">Manuka<br>Honey</div>
+      <div class="disc d2">Gummies</div>
+      <div class="disc d3">Lozenges</div>
+      <div class="disc d4">NZ<br>Made</div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop scallop-top" viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0,26 Q20,0 40,26 T80,26 T120,26 T160,26 T200,26 T240,26 T280,26 T320,26 T360,26 T400,26 T440,26 T480,26 T520,26 T560,26 T600,26 T640,26 T680,26 T720,26 T760,26 T800,26 T840,26 T880,26 T920,26 T960,26 T1000,26 T1040,26 T1080,26 T1120,26 T1160,26 T1200,26 L1200,26 L0,26 Z" fill="#FFFFFF"/></svg>
+
+<!-- OUR PRODUCT -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Product</span>
+      <h2>A full range, built around Manuka honey.</h2>
+      <p>From functional honey formats to traditional favourites, every line is developed and manufactured at our Auckland facility — available in sugar, sugar-free, and organic bases.</p>
+    </div>
+    <div class="product-grid">
+      <div class="p-card">
+        <div class="p-media" style="background:var(--red);">Lozenges</div>
+        <div class="p-body">
+          <h3>Manuka Honey Lozenges</h3>
+          <p>Soothing throat lozenges built on real Manuka honey and propolis, formulated for everyday wellbeing and cold & flu season.</p>
+          <div class="p-tags"><span class="p-tag">Sugar-Free</span><span class="p-tag">Organic Option</span><span class="p-tag">Propolis</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-media" style="background:var(--gold);">Gummies</div>
+        <div class="p-body">
+          <h3>Manuka Honey Gummies</h3>
+          <p>Chewable vitamin, mineral and herbal gummies naturally sweetened with Manuka honey — formulated to your active ingredient brief.</p>
+          <div class="p-tags"><span class="p-tag">Vitamins</span><span class="p-tag">Herbal</span><span class="p-tag">Custom Actives</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-media" style="background:var(--fern);">Lollipops</div>
+        <div class="p-body">
+          <h3>Manuka Honey Lollipops</h3>
+          <p>Family-friendly lollipops infused with Manuka honey, available across a range of natural fruit flavours and sizes.</p>
+          <div class="p-tags"><span class="p-tag">Fruit Flavours</span><span class="p-tag">Kid-Friendly</span></div>
+        </div>
+      </div>
+      <div class="p-card wide" style="flex-direction:row;">
+        <div class="p-media" style="background:var(--ink); flex:0 0 220px; height:auto;">Traditional Range</div>
+        <div class="p-body" style="flex:1;">
+          <h3>Traditional Confectionery & Chocolate</h3>
+          <p>Alongside our functional range, we continue to produce our classic boiled lollies, toffees, and chocolate lines using time-honoured recipes — plus comprehensive contract manufacturing services for partner brands.</p>
+          <div class="p-tags"><span class="p-tag">Classic Recipes</span><span class="p-tag">Contract Manufacturing</span><span class="p-tag">Private Label</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About Empire Confectionery</span>
+        <h2 style="margin-top:14px; font-size:32px;">A trusted partner in functional confectionery.</h2>
+        <div class="about-facts" style="margin-top:30px;">
+          <div class="fact"><div class="dot" style="background:var(--red);">1</div><div><h4>New Zealand Made</h4><p>Manufactured at our Auckland-based facility, ensuring quality, consistency and traceability.</p></div></div>
+          <div class="fact"><div class="dot" style="background:var(--gold);">2</div><div><h4>Manuka Honey Expertise</h4><p>Formulation and production of lozenges, gummies and lollipops with honey, propolis, vitamins, minerals and herbal ingredients.</p></div></div>
+          <div class="fact"><div class="dot" style="background:var(--fern);">3</div><div><h4>Sugar, Sugar-Free & Organic</h4><p>Tailored bases to meet diverse market and regulatory requirements.</p></div></div>
+        </div>
+      </div>
+      <div class="about-copy">
+        <p>We specialise in product development within the functional foods category, with particular expertise in manufacturing customised Manuka honey lozenges, lollipops, and gummies. Alongside this, we continue to produce our traditional confectionery and chocolate ranges, while offering comprehensive contract manufacturing services to our partners.</p>
+        <p>All of our products are proudly New Zealand–made and manufactured at our Auckland-based facility, ensuring quality, consistency, and traceability across every line.</p>
+        <p>Our customised product capabilities span the formulation, development, and production of lozenges, gummies, and lollipops incorporating honey, propolis, vitamins, minerals, and herbal ingredients. These products are available in sugar, sugar-free, and organic bases, tailored to meet diverse market and regulatory requirements.</p>
+        <p>Whether you are a wholesaler seeking premium functional confectionery, or a brand looking to develop a bespoke formulation for your own private label, we are here to help!</p>
+      </div>
+    </div>
+
+    <div class="solutions-grid">
+      <div class="sol-card">
+        <span class="tag">Product Development</span>
+        <h3>Formulated around your brief</h3>
+        <p>We create customized lozenges, gummies, lollipops, and functional foods tailored to your composition and market needs. Our team works closely with you to develop products that not only taste great but also deliver the composition your customers demand.</p>
+      </div>
+      <div class="sol-card c2">
+        <span class="tag">Manufacturing</span>
+        <h3>Built to scale, without compromise</h3>
+        <p>With our advanced facilities, we manufacture your products at scale with consistency and efficiency. Each product is manufactured and delivered as per your specifications, ready for your sales and distribution channels.</p>
+      </div>
+      <div class="sol-card c3">
+        <span class="tag">Packaging Management</span>
+        <h3>Shelf-ready, on brand</h3>
+        <p>We offer a wide range of packaging options to match your brand identity and market positioning. We offer packaging services for any bulk products that you may stock into your retail packs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 style="margin-top:14px;">Let's bring your product to life.</h2>
+      <p>Tell us about your range, your market, and your timeline — our team will get back to you with how Empire Confectionery can help.</p>
+      <div class="info-line"><span class="k">Website</span><span>empireconfectionery.co.nz</span></div>
+      <div class="info-line"><span class="k">Email</span><span>sales@empireconfectionery.co.nz</span></div>
+      <div class="info-line"><span class="k">Phone</span><span>+64 9 582 0711&nbsp; ·&nbsp; +64 27 444 5023</span></div>
+      <div class="info-line"><span class="k">Office</span><span>72 Leonard Road, Mount Wellington, Auckland 1060<br><span style="font-size:12.5px; color:var(--ink-soft);">(Delivery, Registered Office &amp; Address for Service)</span></span></div>
+      <div class="info-line"><span class="k">Postal</span><span>P O Box 62063, Sylvia Park, Auckland 1644</span></div>
+    </div>
+    <form onsubmit="return false;">
+      <div class="row2">
+        <div><label for="name">Name</label><input id="name" type="text" placeholder="Your name"></div>
+        <div><label for="company">Company</label><input id="company" type="text" placeholder="Your company"></div>
+      </div>
+      <div class="row2">
+        <div><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="Optional"></div>
+      </div>
+      <div><label for="message">Tell us about your project</label><textarea id="message" placeholder="Product type, target market, timeline..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="justify-self:start;">Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo" style="background:var(--cream); border-radius:10px; padding:10px 16px; display:inline-flex;">
+        <div class="logo-mark sm" aria-label="Empire Confectionery">
+          <svg viewBox="0 0 150 82" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="75" cy="41" rx="69" ry="35" fill="#FFFFFF" stroke="#C8202E" stroke-width="3.5"/>
+          </svg>
+          <span>Empire</span>
+        </div>
+      </div>
+      <div class="flinks">
+        <a href="#welcome">Welcome</a>
+        <a href="#products">Our Product</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-contact-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:28px; font-size:13.5px; line-height:1.7; color:#c7c0b3;">
+      <div>
+        <div style="color:var(--gold-light); font-weight:700; margin-bottom:6px;">Get in touch</div>
+        empireconfectionery.co.nz<br>
+        sales@empireconfectionery.co.nz<br>
+        +64 9 582 0711 · +64 27 444 5023
+      </div>
+      <div>
+        <div style="color:var(--gold-light); font-weight:700; margin-bottom:6px;">Office &amp; Delivery</div>
+        72 Leonard Road,<br>Mount Wellington, Auckland 1060
+      </div>
+      <div>
+        <div style="color:var(--gold-light); font-weight:700; margin-bottom:6px;">Postal Address</div>
+        P O Box 62063,<br>Sylvia Park, Auckland 1644
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Empire Confectionery Ltd. Auckland, New Zealand.</span>
+      <span>Made with Manuka honey and care.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
