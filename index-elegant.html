@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empire Confectionery — Speciality Food Products, Proudly NZ</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F7F3EC;
+    --ivory-deep:#EFE8DC;
+    --paper:#FFFDF9;
+    --espresso:#1E1A17;
+    --espresso-soft:#3A332D;
+    --muted:#6E655B;
+    --gold:#B8924A;
+    --gold-soft:#D9C08A;
+    --red:#9E1B26;
+    --logo-red:#D2232A;
+    --blush:#FCE9E8;
+    --empire-green:#1F4D3A;
+    --line:rgba(30,26,23,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--ivory); color:var(--espresso); font-family:'Jost',sans-serif; font-weight:300; -webkit-font-smoothing:antialiased; line-height:1.7;}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif; font-weight:500; margin:0; line-height:1.1; letter-spacing:-0.005em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
+  .kicker{display:inline-flex; align-items:center; gap:14px; font-size:12px; letter-spacing:0.28em; text-transform:uppercase; font-weight:500; color:var(--gold);}
+  .kicker::before{content:""; width:36px; height:1px; background:currentColor;}
+  section{scroll-margin-top:90px;}
+
+  /* Logo */
+  /* Real logo file (600x600 with white margin) cropped to its oval */
+  .logo{display:block; width:142px; height:78px; border-radius:12px; overflow:hidden; flex:none; background:#fff; box-shadow:0 4px 14px rgba(30,26,23,0.18); padding:4px 6px;}
+  .logo img{width:100%; height:100%; object-fit:cover; object-position:center 49%;}
+
+  /* Product range */
+  .range{padding:130px 0 120px; background:var(--paper);}
+  .range-head{display:grid; grid-template-columns:1fr auto; gap:30px; align-items:end; margin-bottom:44px;}
+  .range-head h2{font-size:clamp(38px,4.4vw,60px); margin-top:22px;}
+  .range-head h2 em{color:var(--gold); font-style:italic;}
+  .range-head p{margin:14px 0 0; color:var(--muted); font-size:16px; max-width:520px;}
+  .range-count{font-family:'Cormorant Garamond',serif; font-size:84px; line-height:0.9; color:var(--gold); text-align:right;}
+  .range-count small{display:block; font-family:'Jost',sans-serif; font-size:11.5px; letter-spacing:0.24em; text-transform:uppercase; color:var(--muted); margin-top:8px;}
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:44px; padding-bottom:28px; border-bottom:1px solid var(--line);}
+  .filters button{font-family:'Jost',sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:500; padding:11px 20px; background:transparent; border:1px solid var(--line); color:var(--espresso-soft); cursor:pointer; transition:all 0.25s;}
+  .filters button:hover{border-color:var(--logo-red); color:var(--logo-red);}
+  .filters button.on{background:var(--logo-red); border-color:var(--logo-red); color:#fff;}
+  .filters button span{opacity:0.55; margin-left:6px;}
+  .range-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:34px 26px;}
+  .item{display:flex; flex-direction:column; animation:fadein 0.5s ease;}
+  .item[hidden]{display:none;}
+  @keyframes fadein{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  .item .ph{aspect-ratio:1/1; overflow:hidden; background:var(--ivory); position:relative;}
+  .item .ph img{width:100%; height:100%; object-fit:cover; transition:transform 0.9s ease;}
+  .item .ph.contain img{object-fit:contain; padding:8%; background:#fff;}
+  .item:hover .ph img{transform:scale(1.07);}
+  .item .ph::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(30,26,23,0.06);}
+  .item h4{font-family:'Cormorant Garamond',serif; font-weight:500; font-size:23px; margin:16px 0 2px; line-height:1.2;}
+  .item .cat{font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:500;}
+  .range-foot{margin-top:64px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; padding:36px 44px; background:var(--ivory);}
+  .range-foot p{margin:0; font-family:'Cormorant Garamond',serif; font-size:26px;}
+  .range-foot p em{color:var(--gold);}
+  @media (max-width:980px){ .range-grid{grid-template-columns:repeat(3,1fr);} .range-head{grid-template-columns:1fr;} .range-count{text-align:left;} }
+  @media (max-width:600px){ .range-grid{grid-template-columns:1fr 1fr; gap:26px 14px;} .item h4{font-size:19px;} .range-foot{padding:28px 22px;} .filters button{padding:9px 13px; font-size:11px;} }
+
+  /* Header */
+  header{position:fixed; inset:0 0 auto 0; z-index:50; transition:background 0.3s, box-shadow 0.3s;}
+  header.solid{background:rgba(247,243,236,0.96); backdrop-filter:blur(8px); box-shadow:0 1px 0 var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+  nav.links{display:flex; gap:44px; font-size:13px; letter-spacing:0.18em; text-transform:uppercase; font-weight:400;}
+  nav.links a{position:relative; padding:6px 0; color:var(--espresso); transition:color 0.3s;}
+  header.solid nav.links a{color:var(--espresso);}
+  nav.links a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--logo-red); transition:right 0.3s;}
+  nav.links a:hover::after{right:0;}
+  .btn{display:inline-flex; align-items:center; gap:12px; padding:15px 30px; font-size:12.5px; letter-spacing:0.2em; text-transform:uppercase; font-weight:500; border:1px solid transparent; transition:all 0.3s ease; cursor:pointer; font-family:'Jost',sans-serif;}
+  .btn-gold{background:var(--logo-red); color:#fff;}
+  .btn-gold:hover{background:var(--espresso);}
+  .btn-line{border-color:rgba(247,243,236,0.6); color:var(--ivory);}
+  .btn-line:hover{background:var(--ivory); color:var(--espresso);}
+  .btn-dark{background:var(--logo-red); color:#fff;}
+  .btn-dark:hover{background:var(--espresso);}
+  .nav .btn{padding:12px 22px;}
+
+  /* Hero */
+  .hero{position:relative; min-height:clamp(640px,100vh,940px); display:flex; align-items:flex-end; color:var(--espresso); overflow:hidden; background:radial-gradient(circle at 78% 45%, #F9D3D3 0%, var(--blush) 30%, #FFF8F1 62%, var(--paper) 100%);}
+  .hero-bg{position:absolute; inset:-30px; background:url('images/hero-gummies.jpg') center/cover no-repeat; filter:blur(10px) saturate(1.1); opacity:0.22; transform:scale(1.04); animation:slowzoom 18s ease-out forwards;}
+  @keyframes slowzoom{to{transform:scale(1);}}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg, rgba(255,251,246,0.92) 0%, rgba(255,251,246,0.75) 42%, rgba(255,251,246,0) 75%);}
+  .hero::before{content:""; position:absolute; z-index:1; width:min(640px,50vw); aspect-ratio:1; right:max(-60px, calc((100vw - 1240px)/2 - 100px)); top:50%; transform:translateY(-46%); border-radius:50%; border:2px solid rgba(210,35,42,0.28); box-shadow:0 0 0 26px rgba(210,35,42,0.06);}
+  .hero .wrap{position:relative; z-index:2; padding-top:160px; padding-bottom:110px; width:100%;}
+  .hero-copy{max-width:640px;}
+  /* Lolly collage */
+  .lolly-stack{position:absolute; z-index:2; right:max(40px, calc((100vw - 1240px)/2)); top:50%; transform:translateY(-44%); width:min(500px,38vw); height:min(600px,46vw);}
+  .lolly-stack figure{position:absolute; margin:0; border:8px solid #fff; box-shadow:0 30px 60px rgba(0,0,0,0.45); overflow:hidden; animation:bob 7s ease-in-out infinite;}
+  .lolly-stack img{width:100%; height:100%; object-fit:cover; display:block;}
+  .lolly-stack .l1{width:58%; height:72%; left:14%; top:0; z-index:2; --r:-3deg; transform:rotate(-3deg);}
+  .lolly-stack .l1 img{object-position:center 38%;}
+  .lolly-stack .l2{width:44%; height:48%; left:0; bottom:0; z-index:4; --r:-9deg; transform:rotate(-9deg); animation-delay:-2s;}
+  .lolly-stack .l3{width:46%; height:54%; right:0; bottom:10%; z-index:3; --r:8deg; transform:rotate(8deg); animation-delay:-4s;}
+  .lolly-stack .l3 img{object-position:center 22%;}
+  @keyframes bob{0%,100%{transform:rotate(var(--r)) translateY(0);} 50%{transform:rotate(var(--r)) translateY(-12px);}}
+  .lolly-tag{position:absolute; z-index:4; right:-14px; top:10%; background:var(--red); color:#fff; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; padding:12px 20px; box-shadow:0 14px 30px rgba(0,0,0,0.35); transform:rotate(4deg);}
+  .hero .kicker{color:var(--logo-red);}
+  .hero h1{font-size:clamp(40px,5.6vw,78px); font-weight:400; max-width:900px; margin:26px 0 30px; color:var(--espresso);}
+  .hero h1 em{font-style:italic; color:var(--logo-red);}
+  .hero .btn-line{border-color:rgba(30,26,23,0.45); color:var(--espresso);}
+  .hero .btn-line:hover{background:var(--espresso); color:var(--ivory);}
+  .lolly-stack figure{box-shadow:0 26px 50px rgba(120,30,35,0.22);}
+  .lolly-tag{background:var(--logo-red);}
+  .services-line{display:flex; flex-wrap:wrap; gap:8px 0; font-size:13px; letter-spacing:0.22em; text-transform:uppercase; font-weight:400; color:var(--espresso-soft); margin-bottom:28px;}
+  .services-line span:not(:last-child)::after{content:"·"; color:var(--logo-red); margin:0 18px;}
+  .hero p.lede{font-size:18px; max-width:520px; color:var(--muted); margin:0 0 40px;}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .scroll-cue{position:absolute; right:40px; bottom:40px; z-index:2; writing-mode:vertical-rl; font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted);}
+  .scroll-cue::after{content:""; display:block; width:1px; height:60px; background:rgba(210,35,42,0.45); margin:14px auto 0;}
+
+  /* Private label banner */
+  .label-band{background:var(--espresso); color:var(--ivory); padding:100px 0;}
+  .label-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:72px; align-items:center;}
+  .label-band h2{font-size:clamp(34px,4vw,52px); color:var(--ivory); margin:22px 0 22px;}
+  .label-band h2 em{color:var(--gold-soft);}
+  .label-band p{color:rgba(247,243,236,0.72); font-size:16.5px; margin:0 0 14px; max-width:440px;}
+  .formats-inline{margin-top:28px; display:flex; flex-wrap:wrap; gap:10px;}
+  .formats-inline span{border:1px solid rgba(217,192,138,0.4); color:var(--gold-soft); padding:7px 16px; font-size:12px; letter-spacing:0.16em; text-transform:uppercase;}
+  .label-photos{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; align-items:end;}
+  .label-photos figure{margin:0; overflow:hidden; position:relative;}
+  .label-photos img{width:100%; height:100%; object-fit:cover; transition:transform 0.8s ease;}
+  .label-photos figure:hover img{transform:scale(1.05);}
+  .label-photos .f1{height:340px;}
+  .label-photos .f2{height:440px;}
+  .label-photos .f3{height:300px;}
+  .label-photos figcaption{position:absolute; left:14px; bottom:12px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--espresso); background:rgba(255,253,249,0.9); padding:5px 10px;}
+
+  /* Products intro */
+  .products{padding:130px 0 40px;}
+  .intro-grid{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;}
+  .intro-grid h2{font-size:clamp(38px,4.4vw,60px); margin-top:22px;}
+  .intro-grid h2 em{color:var(--gold); font-style:italic;}
+  .intro-copy p{font-size:17px; color:var(--espresso-soft); margin:0 0 20px;}
+  .intro-copy p:first-child::first-letter{font-family:'Cormorant Garamond',serif; float:left; font-size:68px; line-height:0.85; padding:6px 10px 0 0; color:var(--gold);}
+
+  /* Formats */
+  .formats{padding:90px 0 120px;}
+  .formats-head{display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:50px; border-bottom:1px solid var(--line); padding-bottom:26px;}
+  .formats-head h3{font-size:42px;}
+  .formats-head p{margin:0; color:var(--muted); font-size:15px; max-width:360px;}
+  .format-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:48px 36px;}
+  .format{display:flex; flex-direction:column;}
+  .format .ph{position:relative; aspect-ratio:4/5; overflow:hidden; background:var(--ivory-deep);}
+  .format .ph img{width:100%; height:100%; object-fit:cover; transition:transform 1s ease;}
+  .format:hover .ph img{transform:scale(1.06);}
+  .format .num{position:absolute; top:18px; left:18px; font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--paper); background:rgba(30,26,23,0.55); width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:50%; backdrop-filter:blur(4px);}
+  .format h4{font-family:'Cormorant Garamond',serif; font-weight:500; font-size:30px; margin:24px 0 8px;}
+  .format p{font-size:15px; color:var(--muted); margin:0 0 14px;}
+  .format .tags{font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); font-weight:500;}
+
+  /* Ingredients */
+  .ingredients{background:var(--paper); display:grid; grid-template-columns:1fr 1fr; min-height:640px;}
+  .ing-photo{background:url('images/honey-close.jpg') center/cover no-repeat; position:relative;}
+  .ing-photo .badge{position:absolute; right:-70px; bottom:70px; width:140px; height:140px; border-radius:50%; background:var(--gold); color:var(--paper); display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; line-height:1.15; z-index:2; box-shadow:0 20px 40px rgba(30,26,23,0.18);}
+  .ing-copy{padding:100px 80px 100px 120px;}
+  .ing-copy h3{font-size:clamp(34px,3.6vw,48px); margin:22px 0 40px;}
+  .ing-list{list-style:none; margin:0; padding:0; counter-reset:ing;}
+  .ing-list li{counter-increment:ing; display:flex; align-items:baseline; gap:26px; padding:18px 0; border-bottom:1px solid var(--line); font-size:18px; color:var(--espresso-soft); transition:padding 0.3s, color 0.3s;}
+  .ing-list li:first-child{border-top:1px solid var(--line);}
+  .ing-list li::before{content:"0" counter(ing); font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:20px; min-width:28px;}
+  .ing-list li:hover{padding-left:10px; color:var(--espresso);}
+
+  /* Traditional */
+  .traditional{position:relative; padding:150px 0; color:var(--ivory); overflow:hidden;}
+  .traditional .bg{position:absolute; inset:0; background:url('images/chocolate.jpg') center/cover no-repeat; background-attachment:fixed;}
+  .traditional::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,16,13,0.9) 0%, rgba(20,16,13,0.55) 60%, rgba(20,16,13,0.25) 100%);}
+  .traditional .wrap{position:relative; z-index:2;}
+  .trad-box{max-width:560px;}
+  .traditional .kicker{color:var(--gold-soft);}
+  .traditional h3{font-size:clamp(36px,4.2vw,56px); color:var(--ivory); margin:22px 0 22px;}
+  .traditional h3 em{color:var(--gold-soft);}
+  .traditional p{color:rgba(247,243,236,0.8); font-size:17px; margin:0 0 36px;}
+
+  /* About */
+  .about{padding:130px 0;}
+  .about-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:80px; align-items:center;}
+  .about-copy p{font-size:16.5px; color:var(--espresso-soft); margin:0 0 20px;}
+  .about-copy p.lead{font-family:'Cormorant Garamond',serif; font-size:28px; line-height:1.35; color:var(--espresso); margin:26px 0 30px;}
+  .about-photo{position:relative;}
+  .about-photo img{width:100%; aspect-ratio:4/5; object-fit:cover;}
+  .about-photo::before{content:""; position:absolute; inset:24px -24px -24px 24px; border:1px solid var(--gold); z-index:-1;}
+
+  /* Services */
+  .services{background:var(--ivory-deep); padding:120px 0;}
+  .services-head{text-align:center; margin-bottom:64px;}
+  .services-head h2{font-size:clamp(34px,4vw,50px); margin-top:20px;}
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--paper);}
+  .svc{padding:56px 44px 60px; border-right:1px solid var(--line); position:relative; transition:background 0.4s;}
+  .svc:last-child{border-right:none;}
+  .svc:hover{background:var(--espresso); color:var(--ivory);}
+  .svc:hover p{color:rgba(247,243,236,0.75);}
+  .svc:hover h3{color:var(--ivory);}
+  .svc .n{font-family:'Cormorant Garamond',serif; font-size:64px; font-style:italic; color:var(--gold); line-height:1;}
+  .svc .tag{display:block; font-size:11.5px; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold); margin:26px 0 12px; font-weight:500;}
+  .svc h3{font-size:30px; margin-bottom:18px; transition:color 0.4s;}
+  .svc p{font-size:15px; color:var(--muted); margin:0; transition:color 0.4s;}
+
+  /* Contact */
+  .contact{padding:130px 0;}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:90px;}
+  .contact h2{font-size:clamp(36px,4.2vw,56px); margin:22px 0 22px;}
+  .contact h2 em{color:var(--gold); font-style:italic;}
+  .contact-info > p{font-size:16.5px; color:var(--espresso-soft); margin:0 0 40px;}
+  .info-line{display:grid; grid-template-columns:90px 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line); font-size:15px;}
+  .info-line .k{font-size:11.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:500; padding-top:3px;}
+  .info-line small{display:block; color:var(--muted); font-size:12.5px;}
+  form{display:grid; gap:30px; background:var(--paper); padding:56px; box-shadow:0 30px 60px rgba(30,26,23,0.06);}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+  label{display:block; font-size:11.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  input, textarea{width:100%; border:none; border-bottom:1px solid rgba(30,26,23,0.25); background:transparent; padding:10px 0; font-family:'Jost',sans-serif; font-size:16px; font-weight:300; color:var(--espresso); border-radius:0;}
+  input:focus, textarea:focus{outline:none; border-bottom-color:var(--gold);}
+  textarea{resize:vertical; min-height:110px;}
+  form .btn{justify-self:start;}
+
+  /* Footer */
+  footer{background:var(--espresso); color:rgba(247,243,236,0.7); padding:80px 0 34px; font-size:14px;}
+  .foot-top{display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(247,243,236,0.12);}
+  .foot-top h5{margin:0 0 14px; font-size:11.5px; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold-soft); font-weight:500;}
+  .foot-tag{margin:20px 0 0; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; color:var(--ivory);}
+  .foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:26px; font-size:12.5px; letter-spacing:0.06em;}
+  .foot-bottom nav{display:flex; gap:28px;}
+  .foot-bottom a:hover{color:var(--gold-soft);}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.9s ease, transform 0.9s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none;} .hero-bg, .lolly-stack figure{animation:none;}}
+
+  @media (max-width:980px){
+    .wrap{padding:0 20px;}
+    nav.links{display:none;}
+    .label-grid, .intro-grid, .about-grid, .contact-grid{grid-template-columns:1fr; gap:48px;}
+    .format-grid{grid-template-columns:1fr 1fr; gap:40px 20px;}
+    .ingredients{grid-template-columns:1fr;}
+    .ing-photo{min-height:320px;}
+    .ing-photo .badge{right:20px; bottom:-50px; width:110px; height:110px; font-size:17px;}
+    .ing-copy{padding:80px 20px 70px;}
+    .svc-grid{grid-template-columns:1fr;}
+    .svc{border-right:none; border-bottom:1px solid var(--line);}
+    .foot-top{grid-template-columns:1fr 1fr;}
+    .traditional .bg{background-attachment:scroll;}
+    .scroll-cue{display:none;}
+    .hero{flex-direction:column; align-items:stretch;}
+    .hero .wrap{padding-bottom:40px;}
+    .lolly-stack{order:2; position:relative; right:auto; top:auto; transform:none; width:min(420px,86vw); height:min(440px,92vw); margin:0 auto 70px;}
+    .lolly-tag{right:0;}
+    .hero::before{display:none;}
+    .label-photos .f1{height:220px;} .label-photos .f2{height:280px;} .label-photos .f3{height:200px;}
+    form{padding:32px 22px;}
+    .about-photo::before{inset:14px -10px -14px 14px;}
+  }
+  @media (max-width:600px){
+    .format-grid{grid-template-columns:1fr;}
+    .row2{grid-template-columns:1fr;}
+    .formats-head{flex-direction:column; align-items:flex-start;}
+    .foot-top{grid-template-columns:1fr;}
+    .nav .btn{padding:10px 14px; font-size:11px; letter-spacing:0.12em;}
+    .logo{width:112px; height:62px;}
+    .label-photos{gap:8px;}
+    .label-photos figcaption{font-size:9px; left:6px; bottom:6px; padding:3px 6px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#welcome" class="logo" aria-label="Empire Confectionery — home">
+      <img src="images/empire-logo.webp" alt="Empire">
+    </a>
+    <nav class="links">
+      <a href="#welcome">Welcome</a>
+      <a href="#products">Our Product</a>
+      <a href="#range">Range</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-gold">Request a Quote</a>
+  </div>
+</header>
+
+<!-- WELCOME -->
+<section class="hero" id="welcome">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="lolly-stack" aria-hidden="true">
+    <figure class="l1"><img src="images/hero-lolly-swirl.jpg" alt=""></figure>
+    <figure class="l2"><img src="images/hero-lolly-citrus.jpg" alt=""></figure>
+    <figure class="l3"><img src="images/hero-lolly-heart.jpg" alt=""></figure>
+    <span class="lolly-tag">Made in NZ</span>
+  </div>
+  <div class="wrap"><div class="hero-copy">
+    <span class="kicker">Empire Confectionery · Auckland, New Zealand</span>
+    <h1>Speciality food products development &amp; manufacturing, <em>proudly New Zealand.</em></h1>
+    <div class="services-line"><span>Product Development</span><span>Contract Manufacturing</span><span>Contract Packaging</span></div>
+    <p class="lede">Delivering products ready for market. Whether you're expanding your range or starting a new brand, we are here to turn your ideas into reality.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-gold">See Our Products</a>
+      <a href="#about" class="btn btn-line">About Empire</a>
+    </div>
+  </div></div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- PRIVATE LABEL BANNER -->
+<section class="label-band">
+  <div class="wrap label-grid">
+    <div class="reveal">
+      <span class="kicker">Your Label · Our Expertise</span>
+      <h2>Made by Empire. <em>Branded as yours.</em></h2>
+      <p>From pouches and bottles to tubs, jars and bags — we develop, manufacture and pack products that go to market under your name.</p>
+      <div class="formats-inline"><span>Pouches</span><span>Bottles</span><span>Tubs</span><span>Jars</span><span>Bags</span></div>
+    </div>
+    <div class="label-photos reveal">
+      <figure class="f1"><img src="images/label-bottle-pink.jpg" alt="Supplement bottle of gummies with a blank label"><figcaption>Your brand</figcaption></figure>
+      <figure class="f2"><img src="images/label-bottle-kraft.jpg" alt="Clear bottle of capsules next to kraft packaging"><figcaption>Your label</figcaption></figure>
+      <figure class="f3"><img src="images/label-bottle-orange.jpg" alt="Bottle of gummies with a blank label on orange"><figcaption>Your logo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- OUR PRODUCT -->
+<section class="products" id="products">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      <span class="kicker">Our Product</span>
+      <h2>Our product range <em>and capabilities</em></h2>
+    </div>
+    <div class="intro-copy reveal">
+      <p>From our popular range of manuka honey lozenges to innovative herbal, permitted vitamins, minerals and functional products, we develop and manufacture products around your vision. Whether you have a concept, a preferred ingredient or a finished formulation, we work with you to bring it to life.</p>
+      <p>Our Auckland facility offers flexible product development and manufacturing solutions, with options across a variety of ingredients, flavours, formats and bases, including sugar, sugar-free and organic ingredients options.</p>
+    </div>
+  </div>
+</section>
+
+<section class="formats">
+  <div class="wrap">
+    <div class="formats-head reveal">
+      <h3>Multiple formats</h3>
+      <p>Available in sugar, sugar-free and organic bases — each developed to your brief.</p>
+    </div>
+    <div class="format-grid">
+      <article class="format reveal">
+        <div class="ph"><img src="images/range/orginal4.jpeg" alt="Individually wrapped lozenges made at Empire" loading="lazy"><span class="num">01</span></div>
+        <h4>Lozenges</h4>
+        <p>Soothing throat lozenges built on real Manuka honey and propolis, formulated for everyday wellbeing and cold &amp; flu season.</p>
+        <div class="tags">Sugar-Free · Organic Option · Propolis</div>
+      </article>
+      <article class="format reveal">
+        <div class="ph"><img src="images/range/orginal2.jpeg" alt="Gummy bears made at Empire" loading="lazy"><span class="num">02</span></div>
+        <h4>Gummies</h4>
+        <p>Chewable vitamin, mineral and herbal gummies naturally sweetened with Manuka honey — formulated to your active ingredient brief.</p>
+        <div class="tags">Vitamins · Herbal · Custom Actives</div>
+      </article>
+      <article class="format reveal">
+        <div class="ph"><img src="images/range/orginal3.jpeg" alt="Wrapped lollipops made at Empire" loading="lazy"><span class="num">03</span></div>
+        <h4>Lollipops</h4>
+        <p>Family-friendly lollipops infused with Manuka honey, available across a range of natural fruit flavours and sizes.</p>
+        <div class="tags">Fruit Flavours · Kid-Friendly</div>
+      </article>
+      <!-- NEW FORMATS: copy is placeholder — client to confirm -->
+      <article class="format reveal">
+        <div class="ph"><img src="images/marshmallow.jpg" alt="Pastel marshmallows" loading="lazy"><span class="num">04</span></div>
+        <h4>Marshmallow</h4>
+        <p>Soft, pillowy marshmallow developed in your choice of flavours, colours and shapes — a versatile base for functional and indulgent lines.</p>
+        <div class="tags">Custom Flavours · Shapes &amp; Colours</div>
+      </article>
+      <article class="format reveal">
+        <div class="ph"><img src="images/bars.jpg" alt="Seeded snack bars on a board" loading="lazy"><span class="num">05</span></div>
+        <h4>Bars</h4>
+        <p>Snack, nutrition and confectionery bars developed to your recipe, with a choice of bases, coatings and inclusions.</p>
+        <div class="tags">Custom Recipes · Coatings · Inclusions</div>
+      </article>
+      <article class="format reveal">
+        <div class="ph"><img src="images/range/orginal1.jpeg" alt="Chocolate-coated pieces made at Empire" loading="lazy"><span class="num">06</span></div>
+        <h4>Coated Peanuts</h4>
+        <p>Panned peanuts with chocolate, yoghurt-style and candy coatings, finished in a range of colours and flavours.</p>
+        <div class="tags">Chocolate · Candy Coated</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <div class="ing-photo" role="img" aria-label="Wooden dipper resting in a jar of golden honey">
+    <div class="badge">Pure<br>Manuka<br>Honey</div>
+  </div>
+  <div class="ing-copy reveal">
+    <span class="kicker">Ingredients</span>
+    <h3>Our ingredient possibilities</h3>
+    <ul class="ing-list">
+      <li>Manuka honey and other honeys</li>
+      <li>Herbs and botanicals</li>
+      <li>Permitted vitamins and minerals</li>
+      <li>Natural flavours and extracts</li>
+      <li>Sugar, sugar-free and alternative sweeteners</li>
+      <li>Organic ingredients where suitable</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TRADITIONAL RANGE -->
+<section class="traditional">
+  <div class="bg" role="img" aria-label="Stacked chocolate with hazelnuts"></div>
+  <div class="wrap">
+    <div class="trad-box reveal">
+      <span class="kicker">Traditional Range</span>
+      <h3>Traditional confectionery <em>&amp; chocolate</em></h3>
+      <p>Alongside our functional range, we continue to produce our classic boiled lollies, toffees, and chocolate lines using time-honoured recipes — plus comprehensive contract manufacturing services for partner brands.</p>
+      <a href="#range" class="btn btn-gold">See Our Product Range &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT RANGE -->
+<section class="range" id="range">
+  <div class="wrap">
+    <div class="range-head reveal">
+      <div>
+        <span class="kicker">The Empire Collection</span>
+        <h2>See our <em>product range</em></h2>
+        <p>Classic New Zealand favourites, made at our Auckland facility — from striped boiled balls and hand-pulled rock candy to drops, jubes and chewy bars.</p>
+      </div>
+      <div class="range-count"><span id="rangeCount">31</span><small>Products shown</small></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter products">
+      <button type="button" class="on" data-f="all">All<span>31</span></button>
+      <button type="button" data-f="balls">Boiled Balls<span>8</span></button>
+      <button type="button" data-f="rock">Rock Candy<span>8</span></button>
+      <button type="button" data-f="drops">Drops<span>6</span></button>
+      <button type="button" data-f="chews">Bars, Jubes &amp; Mints<span>9</span></button>
+    </div>
+
+    <div class="range-grid" id="rangeGrid">
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/black-balls.jpg" alt="Empire Black Balls" loading="lazy"></div><h4>Black Balls</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/humbugs.jpg" alt="Empire Humbugs" loading="lazy"></div><h4>Humbugs</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/bulls-eyes.jpg" alt="Bulls Eyes" loading="lazy"></div><h4>Bulls Eyes</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/brandy-balls.jpg" alt="Brandy Balls" loading="lazy"></div><h4>Brandy Balls</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/spearmint-balls.jpg" alt="Spearmint Balls" loading="lazy"></div><h4>Spearmint Balls</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/aniseed-balls.jpg" alt="Aniseed Balls" loading="lazy"></div><h4>Aniseed Balls</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/fruit-balls.jpg" alt="Fruit Balls" loading="lazy"></div><h4>Fruit Balls</h4><span class="cat">Boiled Balls</span></article>
+      <article class="item" data-c="balls"><div class="ph"><img src="images/range/green-apple-balls.jpg" alt="Green Apple Balls" loading="lazy"></div><h4>Green Apple Balls</h4><span class="cat">Boiled Balls</span></article>
+
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/assorted-rock.jpg" alt="Assorted Rock Candy" loading="lazy"></div><h4>Assorted Rock Candy</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/rock-allsorts.jpg" alt="Empire Rock Allsorts" loading="lazy"></div><h4>Rock Allsorts</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/feijoa-rock.jpg" alt="Feijoa Rock Candy" loading="lazy"></div><h4>Feijoa Rock Candy</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/kiwifruit-rock.jpg" alt="Kiwifruit Rock Candy" loading="lazy"></div><h4>Kiwifruit Rock Candy</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/cherry-rocks.jpg" alt="Cherry Rocks" loading="lazy"></div><h4>Cherry Rocks</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/orange-rocks.jpg" alt="Orange Rocks" loading="lazy"></div><h4>Orange Rocks</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/boysenberry-rocks.jpg" alt="Boysenberry Rocks" loading="lazy"></div><h4>Boysenberry Rocks</h4><span class="cat">Rock Candy</span></article>
+      <article class="item" data-c="rock"><div class="ph"><img src="images/range/aniseed-rock.jpg" alt="Aniseed Rock Candy" loading="lazy"></div><h4>Aniseed Rock Candy</h4><span class="cat">Rock Candy</span></article>
+
+      <article class="item" data-c="drops"><div class="ph"><img src="images/range/raspberry-drops.jpg" alt="Empire Raspberry Drops" loading="lazy"></div><h4>Raspberry Drops</h4><span class="cat">Drops</span></article>
+      <article class="item" data-c="drops"><div class="ph"><img src="images/range/feijoa-drops.jpg" alt="Empire Feijoa Drops" loading="lazy"></div><h4>Feijoa Drops</h4><span class="cat">Drops</span></article>
+      <article class="item" data-c="drops"><div class="ph"><img src="images/range/acid-drops.jpg" alt="Empire Acid Drops" loading="lazy"></div><h4>Acid Drops</h4><span class="cat">Drops</span></article>
+      <article class="item" data-c="drops"><div class="ph"><img src="images/range/fruit-drops.jpg" alt="Fruit Drops" loading="lazy"></div><h4>Fruit Drops</h4><span class="cat">Drops</span></article>
+      <article class="item" data-c="drops"><div class="ph"><img src="images/range/lime-drops.jpg" alt="Lime Drops" loading="lazy"></div><h4>Lime Drops</h4><span class="cat">Drops</span></article>
+      <article class="item" data-c="drops"><div class="ph"><img src="images/range/eucalyptus-drops.jpg" alt="Eucalyptus Drops" loading="lazy"></div><h4>Eucalyptus Drops</h4><span class="cat">Drops</span></article>
+
+      <article class="item" data-c="chews"><div class="ph contain"><img src="images/range/raspberry-bars.jpg" alt="Empire Raspberry Bars box" loading="lazy"></div><h4>Raspberry Bars</h4><span class="cat">Bars</span></article>
+      <article class="item" data-c="chews"><div class="ph contain"><img src="images/range/licorice-bars.jpg" alt="Empire Liquorice Bars box" loading="lazy"></div><h4>Liquorice Bars</h4><span class="cat">Bars</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/raspberry-bar-wrapped.jpg" alt="Individually wrapped Empire Raspberry Bars, 15g" loading="lazy"></div><h4>Raspberry Bar 15g</h4><span class="cat">Bars · Single</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/nougat-bars.jpg" alt="Empire Nougat Bars" loading="lazy"></div><h4>Nougat Bars</h4><span class="cat">Bars</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/rainbow-bars.jpg" alt="Rainbow Bars" loading="lazy"></div><h4>Rainbow Bars</h4><span class="cat">Bars</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/frosted-caramel-bars.jpg" alt="Frosted Caramel Bars" loading="lazy"></div><h4>Frosted Caramel Bars</h4><span class="cat">Bars</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/frosted-caramels.jpg" alt="Frosted Caramels" loading="lazy"></div><h4>Frosted Caramels</h4><span class="cat">Caramels</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/irish-moss-jubes.jpg" alt="Empire Irish Moss Jubes" loading="lazy"></div><h4>Irish Moss Jubes</h4><span class="cat">Jubes</span></article>
+      <article class="item" data-c="chews"><div class="ph"><img src="images/range/granny-mints.jpg" alt="Granny Mints" loading="lazy"></div><h4>Granny Mints</h4><span class="cat">Mints</span></article>
+    </div>
+
+    <div class="range-foot reveal">
+      <p>Looking for something you don't see? <em>Ask about our full list.</em></p>
+      <a href="#contact" class="btn btn-dark">Enquire About the Range &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="kicker">About Empire Confectionery</span>
+      <p class="lead">We specialise in product development within the functional foods category, with particular expertise in manufacturing customised Manuka honey lozenges, lollipops, and gummies.</p>
+      <p>Alongside this, we continue to produce our traditional confectionery and chocolate ranges, while offering comprehensive contract manufacturing services to our partners.</p>
+      <p>All of our products are proudly New Zealand–made and manufactured at our Auckland-based facility, ensuring quality, consistency, and traceability across every line.</p>
+      <p>Our customised product capabilities span the formulation, development, and production of lozenges, gummies, and lollipops incorporating honey, propolis, vitamins, minerals, and herbal ingredients. These products are available in sugar, sugar-free, and organic bases, tailored to meet diverse market and regulatory requirements.</p>
+      <p>Whether you are a wholesaler seeking premium functional confectionery, or a brand looking to develop a bespoke formulation for your own private label, we are here to help!</p>
+    </div>
+    <div class="about-photo reveal">
+      <img src="images/honey-still-life.jpg" alt="Jar of honey with a dipper and dried flowers on a wooden plate" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <span class="kicker">What We Do</span>
+      <h2>From first idea to finished pack</h2>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc">
+        <div class="n">i.</div>
+        <span class="tag">Product Development</span>
+        <h3>Formulated around your brief</h3>
+        <p>We create customized lozenges, gummies, lollipops, and functional foods tailored to your composition and market needs. Our team works closely with you to develop products that not only taste great but also deliver the composition your customers demand.</p>
+      </div>
+      <div class="svc">
+        <div class="n">ii.</div>
+        <span class="tag">Contract Manufacturing</span>
+        <h3>Contract manufacturing for your private label</h3>
+        <p>With our advanced facilities, we manufacture your products at scale with consistency and efficiency. Each product is manufactured and delivered as per your specifications, ready for your sales and distribution channels.</p>
+      </div>
+      <div class="svc">
+        <div class="n">iii.</div>
+        <span class="tag">Contract Packaging</span>
+        <h3>Shelf-ready, on brand</h3>
+        <p>We also offer a comprehensive range of packaging solutions. If you already have products and your packaging, and simply need a professional facility to package, finish and prepare them for market, we can take care of it all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="kicker">Get in Touch</span>
+      <h2>Let's bring your product <em>to life.</em></h2>
+      <p>Tell us about your range, your market, and your timeline — our team will get back to you with how Empire Confectionery can help.</p>
+      <div class="info-line"><span class="k">Website</span><span>empireconfectionery.co.nz</span></div>
+      <div class="info-line"><span class="k">Email</span><span>sales@empireconfectionery.co.nz</span></div>
+      <div class="info-line"><span class="k">Phone</span><span>+64 9 582 0711 &nbsp;·&nbsp; +64 27 444 5023</span></div>
+      <div class="info-line"><span class="k">Office</span><span>72 Leonard Road, Mount Wellington, Auckland, New Zealand 1060<small>(Delivery, Registered Office &amp; Address for Service)</small></span></div>
+      <div class="info-line"><span class="k">Postal</span><span>P O Box 62063, Sylvia Park, Auckland, New Zealand 1644</span></div>
+    </div>
+    <form class="reveal" onsubmit="return false;">
+      <div class="row2">
+        <div><label for="name">Name</label><input id="name" type="text" placeholder="Your name"></div>
+        <div><label for="company">Company</label><input id="company" type="text" placeholder="Your company"></div>
+      </div>
+      <div class="row2">
+        <div><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="Optional"></div>
+      </div>
+      <div><label for="message">Tell us about your project</label><textarea id="message" placeholder="Product type, target market, timeline..."></textarea></div>
+      <button type="submit" class="btn btn-dark">Send Enquiry &rarr;</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="logo"><img src="images/empire-logo.webp" alt="Empire Confectionery"></div>
+        <p class="foot-tag">Proudly New Zealand.</p>
+      </div>
+      <div>
+        <h5>Get in touch</h5>
+        empireconfectionery.co.nz<br>
+        sales@empireconfectionery.co.nz<br>
+        +64 9 582 0711<br>+64 27 444 5023
+      </div>
+      <div>
+        <h5>Office &amp; Delivery</h5>
+        72 Leonard Road,<br>Mount Wellington,<br>Auckland, New Zealand 1060
+      </div>
+      <div>
+        <h5>Postal Address</h5>
+        P O Box 62063,<br>Sylvia Park,<br>Auckland, New Zealand 1644
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Empire Confectionery Ltd. Auckland, New Zealand.</span>
+      <nav><a href="#welcome">Welcome</a><a href="#products">Our Product</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Solid header after scrolling past the top of the hero
+  const header = document.getElementById('top');
+  const setHeader = () => header.classList.toggle('solid', window.scrollY > 60);
+  setHeader(); window.addEventListener('scroll', setHeader, {passive:true});
+
+  // Product range filter
+  const grid = document.getElementById('rangeGrid');
+  const count = document.getElementById('rangeCount');
+  document.querySelectorAll('.filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('on', b === btn));
+      const f = btn.dataset.f; let n = 0;
+      grid.querySelectorAll('.item').forEach(it => {
+        const show = f === 'all' || it.dataset.c === f;
+        it.hidden = !show; if (show) n++;
+      });
+      count.textContent = n;
+    });
+  });
+
+  // Fade-in on scroll
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12});
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empire Confectionery — Website Design Options</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FFFDF9; --blush:#FCE9E8; --ink:#1E1A17; --muted:#6E655B; --red:#D2232A; --line:rgba(30,26,23,0.12);}
+  *{box-sizing:border-box;}
+  body{margin:0; min-height:100vh; font-family:'Jost',sans-serif; font-weight:300; color:var(--ink); line-height:1.6;
+       background:radial-gradient(circle at 85% 0%, var(--blush) 0%, var(--paper) 55%);}
+  .wrap{max-width:1120px; margin:0 auto; padding:48px 24px 60px;}
+  header{text-align:center; margin-bottom:48px;}
+  .logo{display:inline-block; width:150px; height:82px; border-radius:12px; overflow:hidden; background:#fff; padding:4px 6px; box-shadow:0 6px 18px rgba(30,26,23,0.12);}
+  .logo img{width:100%; height:100%; object-fit:cover; object-position:center 49%; display:block;}
+  .kicker{display:block; margin-top:28px; font-size:12px; letter-spacing:0.28em; text-transform:uppercase; font-weight:500; color:var(--red);}
+  h1{font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(34px,5vw,54px); line-height:1.1; margin:12px 0 14px;}
+  header p{margin:0 auto; max-width:560px; color:var(--muted); font-size:17px;}
+  .options{display:grid; grid-template-columns:1fr 1fr; gap:34px;}
+  .card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit;
+        box-shadow:0 20px 50px rgba(30,26,23,0.07); transition:transform 0.3s ease, box-shadow 0.3s ease;}
+  .card:hover{transform:translateY(-6px); box-shadow:0 30px 60px rgba(30,26,23,0.13);}
+  .shot{aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line); background:#f3eee6;}
+  .shot img{width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform 0.8s ease;}
+  .card:hover .shot img{transform:scale(1.04);}
+  .body{padding:28px 30px 32px; display:flex; flex-direction:column; flex:1;}
+  .tag{font-size:11.5px; letter-spacing:0.24em; text-transform:uppercase; font-weight:500; color:var(--red);}
+  h2{font-family:'Cormorant Garamond',serif; font-weight:500; font-size:32px; margin:6px 0 10px; line-height:1.15;}
+  .body p{margin:0 0 24px; color:var(--muted); font-size:15.5px; flex:1;}
+  .btn{align-self:flex-start; display:inline-flex; gap:10px; padding:14px 26px; background:var(--red); color:#fff; font-size:12.5px;
+       letter-spacing:0.2em; text-transform:uppercase; font-weight:500; transition:background 0.3s;}
+  .card:hover .btn{background:var(--ink);}
+  footer{text-align:center; margin-top:48px; color:var(--muted); font-size:14px;}
+  @media (max-width:760px){ .options{grid-template-columns:1fr;} .body{padding:22px 20px 26px;} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="logo"><img src="images/empire-logo.webp" alt="Empire"></span>
+      <span class="kicker">Website Design Options</span>
+      <h1>Please choose your preferred design</h1>
+      <p>Both versions include the same content and amendments. Click a design to open the full page.</p>
+    </header>
+
+    <div class="options">
+      <a class="card" href="index-amended.html" target="_blank" rel="noopener">
+        <div class="shot"><img src="images/preview-amended.png" alt="Preview of Option A — Classic design"></div>
+        <div class="body">
+          <span class="tag">Option A</span>
+          <h2>Classic</h2>
+          <p>The current website layout updated with all requested amendments: bright, friendly and close to the existing look.</p>
+          <span class="btn">View Option A &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="index-elegant.html" target="_blank" rel="noopener">
+        <div class="shot"><img src="images/preview-elegant.png" alt="Preview of Option B — Elegant design"></div>
+        <div class="body">
+          <span class="tag">Option B</span>
+          <h2>Elegant</h2>
+          <p>A refined redesign with real photography, serif typography and gentle animations, giving a premium feel.</p>
+          <span class="btn">View Option B &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <footer>Empire Confectionery · Auckland, New Zealand</footer>
+  </div>
+</body>
+</html>
